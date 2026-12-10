@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menú y fotos · MesaYa</title>
+    <meta name="theme-color" content="#0b0c09" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a3d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%231b0d07'%3EM%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="assets/js/config.js"></script>
+    <script defer src="assets/js/core.js"></script>
+    <script defer src="assets/js/admin.js"></script>
+  </head>
+  <body class="kitchen-page admin-page">
+    <!-- Login -->
+    <div id="loginView" class="login-wrap">
+      <div class="login-card">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><span>M</span></span>
+          <span>MesaYa</span>
+        </a>
+        <h1>Tu menú.</h1>
+        <p>Entra con la cuenta del restaurante para editar fotos y disponibilidad.</p>
+
+        <form id="loginForm">
+          <div class="form-field">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" autocomplete="username" required />
+          </div>
+          <div class="form-field">
+            <label for="loginPassword">Contraseña</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" required />
+          </div>
+          <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Entrar</button>
+          <p class="form-error" id="loginError" role="alert"></p>
+        </form>
+
+        <div class="demo-box">
+          <strong>Credenciales demo</strong><br />
+          <code id="demoEmail">cocina@mesaya.app</code> ·
+          <code id="demoPassword">mesaya2026</code>
+        </div>
+
+        <a class="helper-link" href="index.html">← Volver a la landing</a>
+      </div>
+    </div>
+
+    <!-- Panel -->
+    <div id="adminView" class="hidden">
+      <header class="board-header">
+        <div class="container inner">
+          <div class="board-identity">
+            <a class="brand" href="index.html" aria-label="MesaYa, inicio">
+              <span class="brand-mark"><span>M</span></span>
+              <span>MesaYa</span>
+            </a>
+            <span class="divider" aria-hidden="true"></span>
+            <div>
+              <strong id="adminResto">Demo Resto</strong>
+              <span id="adminRole">Menú y fotos</span>
+            </div>
+          </div>
+          <div class="board-actions">
+            <a class="btn btn-ghost btn-sm" href="kitchen.html">Cocina</a>
+            <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Salir</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container admin-board">
+        <div class="admin-head">
+          <div>
+            <span class="pill"><span class="dot is-live"></span> Supabase Storage</span>
+            <h1>Menú y fotos</h1>
+            <p>Sube imágenes a los buckets, cambia la disponibilidad y deja el menú listo para la demo.</p>
+          </div>
+          <div class="admin-kpis">
+            <div>
+              <strong id="kpiTotal">0</strong>
+              <span>platos</span>
+            </div>
+            <div>
+              <strong id="kpiPhotos">0</strong>
+              <span>con foto</span>
+            </div>
+            <div>
+              <strong id="kpiAvailable">0</strong>
+              <span>disponibles</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="identity-grid" aria-label="Identidad del restaurante">
+          <article class="admin-card identity-card">
+            <div class="admin-preview identity-preview" id="logoPreview">
+              <span>D</span>
+            </div>
+            <div class="admin-card-body">
+              <div class="admin-title-row">
+                <h3>Logo</h3>
+                <span class="status-pill delivered">restaurant-assets</span>
+              </div>
+              <p class="admin-cat">Se muestra en la cabecera del menú.</p>
+              <div class="admin-actions">
+                <label class="btn btn-sm btn-soft upload-label">
+                  📷 Subir logo
+                  <input type="file" accept="image/png,image/jpeg,image/webp,image/avif" data-upload-logo hidden />
+                </label>
+                <button class="btn btn-sm btn-ghost" type="button" data-remove-logo>Quitar</button>
+              </div>
+              <p class="admin-status" data-status="logo"></p>
+            </div>
+          </article>
+
+          <article class="admin-card identity-card">
+            <div class="admin-preview identity-preview cover-preview" id="coverPreview">
+              <span>Portada</span>
+            </div>
+            <div class="admin-card-body">
+              <div class="admin-title-row">
+                <h3>Portada</h3>
+                <span class="status-pill delivered">restaurant-assets</span>
+              </div>
+              <p class="admin-cat">Fondo del hero del menú del cliente.</p>
+              <div class="admin-actions">
+                <label class="btn btn-sm btn-soft upload-label">
+                  📷 Subir portada
+                  <input type="file" accept="image/png,image/jpeg,image/webp,image/avif" data-upload-cover hidden />
+                </label>
+                <button class="btn btn-sm btn-ghost" type="button" data-remove-cover>Quitar</button>
+              </div>
+              <p class="admin-status" data-status="cover"></p>
+            </div>
+          </article>
+        </section>
+
+        <div class="admin-toolbar">
+          <div class="search-box">
+            <span aria-hidden="true">🔎</span>
+            <input id="adminSearch" type="search" placeholder="Buscar plato…" autocomplete="off" />
+          </div>
+          <div class="chips" id="adminCategories"></div>
+        </div>
+
+        <div class="admin-grid" id="adminItems">
+          <p class="muted">Cargando menú…</p>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  </body>
+</html>
