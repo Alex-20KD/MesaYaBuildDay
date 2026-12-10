@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+vendor/
+
+# Entorno / secretos
+.env
+.env.*
+!.env.example
+
+# Builds
+dist/
+build/
+target/
+*.log
+
+# SO / editor
+.DS_Store
+.idea/
+.vscode/

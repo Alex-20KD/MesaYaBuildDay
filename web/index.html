@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MesaYa — El menú que toma tu pedido</title>
+    <meta
+      name="description"
+      content="MesaYa convierte cada mesa en un punto de venta: el cliente pide desde su móvil y la cocina recibe la comanda en tiempo real."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a3d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%231b0d07'%3EM%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="assets/js/config.js"></script>
+    <script defer src="assets/js/core.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script defer src="assets/js/landing.js"></script>
+  </head>
+  <body class="landing">
+    <header class="landing-nav" id="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html" aria-label="MesaYa, inicio">
+          <span class="brand-mark"><span>M</span></span>
+          <span>MesaYa</span>
+        </a>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#menu">Menú</a>
+          <a href="#tecnologia">Tecnología</a>
+          <a href="#qr">Demo</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-ghost btn-sm" href="kitchen.html">Cocina</a>
+          <a class="btn btn-primary btn-sm" href="menu.html?mesa=1">Pedir ahora</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill"><span class="dot is-live"></span> Build Day · Demo en vivo</span>
+            <h1>El menú que <em>toma</em> tu pedido.</h1>
+            <p class="lede">
+              MesaYa convierte cada mesa en un punto de venta. El cliente escanea un QR, pide desde
+              su móvil y la cocina recibe la comanda en tiempo real. Sin apps, sin esperas, sin
+              gritos al mesero.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="menu.html?mesa=1">
+                Probar como cliente <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-ghost" href="kitchen.html">
+                <span aria-hidden="true">👨‍🍳</span> Abrir la cocina
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong>&lt; 15 s</strong>
+                <span>para enviar un pedido</span>
+              </div>
+              <div class="hero-stat">
+                <strong>0</strong>
+                <span>apps que instalar</span>
+              </div>
+              <div class="hero-stat">
+                <strong>RLS</strong>
+                <span>seguridad por fila</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <span class="orbit orbit-1"></span>
+            <span class="orbit orbit-2"></span>
+
+            <div class="float-card float-1">
+              <span class="float-emoji">🔔</span>
+              <div>
+                <strong>Nueva comanda</strong>
+                <span>Mesa 3 · hace 4 s</span>
+              </div>
+            </div>
+
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-top">
+                  <span>9:41</span>
+                  <span>● ● ●</span>
+                </div>
+                <div class="phone-resto">
+                  <span class="phone-logo">D</span>
+                  <div>
+                    <strong>Demo Resto</strong>
+                    <span>Mesa 3 · abierto</span>
+                  </div>
+                </div>
+
+                <div class="phone-order">
+                  <div class="phone-order-head">
+                    <strong>Pedido #A1B2</strong>
+                    <span>En preparación</span>
+                  </div>
+                  <div class="phone-item">
+                    <span class="phone-thumb">🌮</span>
+                    <div class="phone-item-body">
+                      <strong>Tacos de arrachera</strong>
+                      <span>x1 · $185.00</span>
+                    </div>
+                  </div>
+                  <div class="phone-item">
+                    <span class="phone-thumb">🥗</span>
+                    <div class="phone-item-body">
+                      <strong>Ensalada fresca</strong>
+                      <span>x2 · $250.00</span>
+                    </div>
+                  </div>
+                  <div class="phone-total">
+                    <span>Total</span>
+                    <span>$435.00</span>
+                  </div>
+                </div>
+
+                <div class="phone-progress">
+                  <span class="phone-step is-done"><i></i>Recibido</span>
+                  <span class="phone-step is-done"><i></i>Preparando</span>
+                  <span class="phone-step"><i></i>Listo</span>
+                  <span class="phone-step"><i></i>Entregado</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card float-2">
+              <span class="float-emoji">⚡</span>
+              <div>
+                <strong>Realtime</strong>
+                <span>estado sin recargar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="live-strip" aria-hidden="true">
+        <div class="live-track">
+          <span><span class="dot"></span> Mesa 2 pidió <b>2 tacos</b></span>
+          <span>🔥 Cocina marcó <b>listo</b> el pedido #A1B2</span>
+          <span><span class="dot"></span> Mesa 5 acaba de abrir el menú</span>
+          <span>💸 Venta en vivo: <b>$435.00</b></span>
+          <span><span class="dot"></span> Mesa 1 pidió <b>pastel de chocolate</b></span>
+          <span>⚡ Realtime conectado</span>
+          <span><span class="dot"></span> Mesa 2 pidió <b>2 tacos</b></span>
+          <span>🔥 Cocina marcó <b>listo</b> el pedido #A1B2</span>
+          <span><span class="dot"></span> Mesa 5 acaba de abrir el menú</span>
+          <span>💸 Venta en vivo: <b>$435.00</b></span>
+          <span><span class="dot"></span> Mesa 1 pidió <b>pastel de chocolate</b></span>
+          <span>⚡ Realtime conectado</span>
+        </div>
+      </div>
+
+      <section class="section" id="como-funciona">
+        <div class="container">
+          <div class="section-head">
+            <span class="pill">Así de simple</span>
+            <h2>Tres pasos entre el antojo y la cocina.</h2>
+            <p>
+              Sin instalar nada. El QR de la mesa abre el menú, el cliente arma su pedido y la
+              cocina lo ve aparecer como por arte de magia.
+            </p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card" data-step="1">
+              <span class="step-icon">📱</span>
+              <h3>Escanea el QR</h3>
+              <p>El cliente abre el menú del restaurante desde la cámara de su móvil. Cero fricción.</p>
+            </article>
+            <article class="step-card" data-step="2">
+              <span class="step-icon">🧾</span>
+              <h3>Arma y envía</h3>
+              <p>Elige platos, cantidades y notas. El precio se calcula en el servidor, no en el navegador.</p>
+            </article>
+            <article class="step-card" data-step="3">
+              <span class="step-icon">👨‍🍳</span>
+              <h3>La cocina responde</h3>
+              <p>La comanda llega en vivo. Cada cambio de estado se refleja al instante en el móvil.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="menu">
+        <div class="container">
+          <div class="section-head">
+            <span class="pill"><span class="dot"></span> Datos reales de Supabase</span>
+            <h2>Esto es lo que hay hoy en la cocina.</h2>
+            <p>
+              El menú de abajo se carga directo desde la tabla <code>menu_items</code>. Si lo cambias
+              en la base de datos, cambia aquí.
+            </p>
+          </div>
+          <div class="landing-menu" id="landingMenu">
+            <p class="muted">Cargando menú…</p>
+          </div>
+          <div class="hero-actions" style="margin-top: 1.6rem">
+            <a class="btn btn-primary" href="menu.html?mesa=1">Abrir el menú completo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tecnologia">
+        <div class="container">
+          <div class="section-head">
+            <span class="pill">Bajo el capó</span>
+            <h2>Supabase haciendo el trabajo pesado.</h2>
+            <p>
+              Sin backend propio, sin servidores que mantener. La seguridad vive en la base de datos
+              y el frontend solo pide lo que le corresponde.
+            </p>
+          </div>
+          <div class="tech-grid">
+            <article class="tech-card">
+              <span>🔐</span>
+              <h3>Auth</h3>
+              <p>Login del personal de cocina y sesiones persistidas.</p>
+            </article>
+            <article class="tech-card">
+              <span>🛡️</span>
+              <h3>RLS</h3>
+              <p>Cada quien ve solo lo suyo: clientes, meseros y cocina.</p>
+            </article>
+            <article class="tech-card">
+              <span>⚡</span>
+              <h3>Realtime</h3>
+              <p>Comandas y estados viajan por websocket al instante.</p>
+            </article>
+            <article class="tech-card">
+              <span>🗄️</span>
+              <h3>Postgres</h3>
+              <p>Relaciones, triggers de totales y vista de pedidos.</p>
+            </article>
+            <article class="tech-card">
+              <span>🖼️</span>
+              <h3>Storage</h3>
+              <p>Buckets públicos para fotos de platos y assets.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="qr">
+        <div class="container">
+          <div class="qr-layout">
+            <div>
+              <span class="pill"><span class="dot is-live"></span> Demo instantánea</span>
+              <h2>Este QR ya está listo para tu mesa.</h2>
+              <p>
+                Apunta la cámara del móvil y entras directo al menú de la mesa 1. Al terminar, abre
+                la cocina en otra pantalla y mira cómo llega el pedido.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="menu.html?mesa=1">Abrir menú</a>
+                <a class="btn btn-ghost" href="kitchen.html">Ver cocina</a>
+              </div>
+            </div>
+            <div class="qr-box">
+              <canvas id="qrCanvas" width="180" height="180" aria-label="QR para abrir el menú"></canvas>
+              <span>mesaya · mesa 1</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>MesaYa · hecho con Supabase, sin backend propio.</span>
+        <span>Demo para Build Day Manta · <span id="year">2026</span></span>
+      </div>
+    </footer>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  </body>
+</html>

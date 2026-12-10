@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menú · MesaYa</title>
+    <meta name="theme-color" content="#0b0c09" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a3d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%231b0d07'%3EM%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="assets/js/config.js"></script>
+    <script defer src="assets/js/core.js"></script>
+    <script defer src="assets/js/menu.js"></script>
+  </head>
+  <body class="menu-page">
+    <header class="menu-header">
+      <div class="container inner">
+        <a class="brand" href="index.html" aria-label="MesaYa, inicio">
+          <span class="brand-mark"><span>M</span></span>
+          <span>MesaYa</span>
+        </a>
+        <div class="header-right">
+          <button class="table-pill" id="tablePill" type="button" title="Cambiar mesa">
+            <span aria-hidden="true">🍽️</span> Mesa <span id="tableNumber">—</span>
+          </button>
+          <button class="cart-button" id="cartButton" type="button">
+            <span aria-hidden="true">🛒</span>
+            <span>Pedido</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" id="menuMain">
+      <section class="resto-hero">
+        <div class="resto-row">
+          <div class="resto-logo" id="restoLogo" aria-hidden="true">D</div>
+          <div class="resto-info">
+            <h1 id="restoName">Demo Resto</h1>
+            <p id="restoDesc">Cocina de barrio, pedidos sin espera.</p>
+          </div>
+        </div>
+        <div class="resto-meta">
+          <span class="pill"><span class="dot is-live"></span> Abierto ahora</span>
+          <span class="pill" id="restoCurrency">MXN</span>
+          <span class="pill" id="restoTableInfo">Pide desde tu mesa</span>
+        </div>
+      </section>
+
+      <div class="menu-tools">
+        <div class="search-box">
+          <span aria-hidden="true">🔎</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Buscar en el menú…"
+            autocomplete="off"
+            aria-label="Buscar en el menú"
+          />
+        </div>
+      </div>
+
+      <nav class="chips" id="categoryNav" aria-label="Categorías"></nav>
+      <div id="menuList" aria-live="polite">
+        <p class="muted" style="padding: 2rem 0">Cargando menú…</p>
+      </div>
+    </main>
+
+    <div class="cart-bar" id="cartBar">
+      <div class="cart-bar-info">
+        <strong id="cartBarCount">0 productos</strong>
+        <span id="cartBarTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary" id="openCartBtn" type="button">Ver pedido →</button>
+    </div>
+
+    <section class="status-page hidden" id="statusPage">
+      <div class="status-card" id="statusCard">
+        <p class="muted">Cargando tu pedido…</p>
+      </div>
+    </section>
+
+    <!-- Bienvenida -->
+    <div class="overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="welcomeTitle">Bienvenido a <span id="welcomeResto">Demo Resto</span></h2>
+          <a class="close-btn" href="index.html" aria-label="Volver al inicio">×</a>
+        </div>
+        <div class="sheet-body">
+          <p class="muted" style="margin-bottom: 1.1rem">
+            Dinos cómo te llamas y en qué mesa estás. Sin registro, sin instalar nada.
+          </p>
+          <form id="welcomeForm">
+            <div class="form-field">
+              <label for="customerName">Tu nombre</label>
+              <input id="customerName" name="name" type="text" maxlength="40" placeholder="Ej. Ana" required />
+            </div>
+            <div class="form-field">
+              <label for="tableSelect">Mesa</label>
+              <select id="tableSelect" name="table" required></select>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Ver el menú →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carrito -->
+    <div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="cartTitle">Tu pedido</h2>
+          <button class="close-btn" type="button" data-close="cartOverlay" aria-label="Cerrar">×</button>
+        </div>
+        <div class="sheet-body" id="cartLines"></div>
+        <div class="sheet-foot">
+          <textarea
+            class="notes-input"
+            id="orderNotes"
+            maxlength="240"
+            placeholder="Notas para la cocina (opcional): sin cebolla, término medio…"
+          ></textarea>
+          <div class="cart-total-row">
+            <span>Total</span>
+            <strong id="cartTotal">$0.00</strong>
+          </div>
+          <button class="btn btn-primary btn-block" id="checkoutBtn" type="button">Enviar pedido</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  </body>
+</html>
