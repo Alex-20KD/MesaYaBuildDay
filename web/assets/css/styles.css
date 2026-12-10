@@ -995,6 +995,16 @@ body.menu-page .toast-stack {
   gap: 1rem;
 }
 
+.footer-admin-link {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.footer-admin-link:hover {
+  color: var(--cream);
+}
+
 /* =========================================================
    Menú / cliente
    ========================================================= */
